@@ -1,0 +1,30 @@
+{%- comment -%}
+Cabo Ref Guard — Theme App Extension Block
+- Doğrulanmış token varsa Buy It Now’ı güvenle yakalayıp cart attribute yazar.
+{%- endcomment -%}
+
+<div id="cabo-ref-guard-root"></div>
+
+<script>
+  window.CABO_REF_GUARD_SETTINGS = {
+    tokenParam: "cabo_ref",
+    buyItNowClear: {{ block.settings.buyitnow_clear | default: false | json }}
+  };
+</script>
+
+<script src="{{ 'cabo-ref-guard.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cabo Ref Guard",
+  "target": "body",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "buyitnow_clear",
+      "label": "Buy It Now için checkout’tan önce sepeti temizle (tek ürünle ödeme)",
+      "default": false
+    }
+  ]
+}
+{% endschema %}

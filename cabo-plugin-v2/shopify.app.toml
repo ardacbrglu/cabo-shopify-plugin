@@ -1,0 +1,19 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "37d2275d41a75a9facabd54c03171d81"
+name = "cabo-plugin-v2"
+application_url = "https://example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-01"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,read_discounts,write_discounts, read_orders, write_app_proxy"
+
+[auth]
+redirect_urls = [ "https://example.com/api/auth" ]

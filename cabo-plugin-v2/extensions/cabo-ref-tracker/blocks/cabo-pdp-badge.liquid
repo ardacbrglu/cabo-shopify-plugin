@@ -1,0 +1,43 @@
+{%- comment -%}
+  Cabo Product Badge (PDP)
+  - Rozet sadece doğrulanmış ref (cookie) varsa gösterilir.
+{%- endcomment -%}
+
+{%- assign cabo_map_obj = shop.metafields.cabo_discounts.product_map_json -%}
+{%- assign cabo_use_ids = shop.metafields.cabo_discounts.use_product_ids -%}
+{%- assign cabo_map_json = cabo_map_obj.value | default: '{}' -%}
+{%- assign cabo_use_ids_val = cabo_use_ids.value | default: true -%}
+
+{%- if product -%}
+  <div id="cabo-pdp-badge"
+       data-shop="{{ shop.permanent_domain }}"
+       data-product-gid="{{ product.admin_graphql_api_id }}"
+       data-variant-id="{{ product.selected_or_first_available_variant.admin_graphql_api_id }}"
+       data-variant-price="{{ product.selected_or_first_available_variant.price | money_without_currency }}">
+  </div>
+
+  <script>
+    window.CABO_REF = window.CABO_REF || { paramName: "token", cookieName: "cabo_ref", cookieDays: 30, debug: false };
+    window.CABO_MAP = {{ cabo_map_json | json }};
+    window.CABO_USE_IDS = {{ cabo_use_ids_val | json }};
+  </script>
+
+  <script src="{{ 'cabo-pdp-badge.js' | asset_url }}" defer></script>
+
+  <style>
+    .cabo-banner{padding:10px;border-radius:8px;margin-top:12px;background:#e8f9ef;font-weight:600}
+    .cabo-banner small{display:block;opacity:.8;font-weight:400}
+  </style>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cabo Product Badge",
+  "target": "section",
+  "templates": ["product"],
+  "javascript": "cabo-pdp-badge.js",
+  "settings": [
+    { "type": "paragraph", "content": "Bu bloğu Product information alanına ekleyin." }
+  ]
+}
+{% endschema %}

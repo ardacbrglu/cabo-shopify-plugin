@@ -1,0 +1,58 @@
+{%- comment -%}
+  Cabo Ref Tracker — App Embed (body)
+  - DF gate: shop.cabo_discounts.function_active → window.CABO_DF_ACTIVE
+  - ?token=... yakalar; DF_ACTIVE=true ise backend’e verify atar, cookie/cart attribute yazar
+  - Oto-rozet fallback için shop metafield map’ini global’e enjekte eder
+{%- endcomment -%}
+
+{%- assign cabo_map_obj   = shop.metafields.cabo_discounts.product_map_json -%}
+{%- assign cabo_use_ids   = shop.metafields.cabo_discounts.use_product_ids -%}
+{%- assign cabo_fn_active = shop.metafields.cabo_discounts.function_active -%}
+
+{%- assign cabo_map_json  = cabo_map_obj.value | default: '{}' -%}
+{%- assign cabo_use_ids_v = cabo_use_ids.value | default: true -%}
+{%- assign cabo_fn_active_v = cabo_fn_active.value | default: true -%}
+
+<script>
+  // Global flags
+  window.CABO_DF_ACTIVE = {{ cabo_fn_active_v | json }};
+
+  // Ref tracker ayarları
+  window.CABO_REF = {
+    paramName: {{ block.settings.param_name | json }},
+    cookieName: {{ block.settings.cookie_name | json }},
+    cookieDays: {{ block.settings.cookie_days | json }},
+    debug: {{ block.settings.debug | json }},
+    autoPdpBadge: {{ block.settings.auto_pdp_badge | json }},
+    lidParam: {{ block.settings.lid_param | json }}
+  };
+
+  // Doğrulama rotası (şimdilik CORS)
+  window.CABO_VERIFY = {
+    cors: "https://cabo-platform-production.up.railway.app/api/shopify_verify/verify",
+    strictLid: true
+    // path: "/apps/cabo/verify"
+  };
+
+  // Oto-rozet fallback için map’ler
+  window.CABO_MAP = {{ cabo_map_json | json }};
+  window.CABO_USE_IDS = {{ cabo_use_ids_v | json }};
+</script>
+
+<script src="{{ 'cabo-ref-tracker.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Cabo Ref Tracker",
+  "target": "body",
+  "javascript": "cabo-ref-tracker.js",
+  "settings": [
+    { "type": "text",  "id": "param_name",  "label": "URL param name", "default": "token" },
+    { "type": "text",  "id": "lid_param",   "label": "Link ID param name", "default": "lid" },
+    { "type": "text",  "id": "cookie_name", "label": "Cookie / cart attribute name", "default": "cabo_ref" },
+    { "type": "range", "id": "cookie_days", "label": "Cookie duration (days)", "min": 1, "max": 90, "step": 1, "default": 30 },
+    { "type": "checkbox", "id": "debug", "label": "Enable debug logs", "default": false },
+    { "type": "checkbox", "id": "auto_pdp_badge", "label": "Auto-show PDP badge (fallback)", "default": true }
+  ]
+}
+{% endschema %}

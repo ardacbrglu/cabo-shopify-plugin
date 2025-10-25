@@ -1,0 +1,23 @@
+query CartInput {
+  cart {
+    attribute(key: "cabo_ref") { key value }
+    lines {
+      id
+      quantity
+      attribute(key: "cabo_ref") { key value }
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          id
+          product { id title }
+        }
+      }
+    }
+  }
+  shop {
+    productMap: metafield(namespace: "cabo_discounts", key: "product_map_json") { value }
+    useIds:     metafield(namespace: "cabo_discounts", key: "use_product_ids")   { value }
+    functionActive: metafield(namespace: "cabo_discounts", key: "function_active") { value }
+  }
+  discount { discountClasses }
+}

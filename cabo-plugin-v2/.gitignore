@@ -1,0 +1,38 @@
+node_modules
+.DS_Store
+
+/.cache
+/build
+/app/build
+/public/build/
+/public/_dev
+/app/public/build
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+database.sqlite
+
+.env
+.env.*
+
+/extensions/*/dist
+
+# Shopify dev dosyaları
+.shopify/*
+.shopify.lock
+
+# Log/coverage/cache
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+.nyc_output/
+.eslintcache
+
+# Editör/IDE
+.vscode/
+.idea/
+*.swp
+
+# Next/Vercel
+.next/
+.vercel/

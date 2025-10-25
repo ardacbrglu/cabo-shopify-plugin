@@ -1,0 +1,26 @@
+api_version = "2025-04"
+
+[[extensions]]
+name = "t:name"
+handle = "cabo-discount-fn"
+type = "function"
+uid = "3d011e82-f6f5-981e-0dc2-fdb35fa3fc0aa550d79b"
+description = "t:description"
+
+  [[extensions.targeting]]
+  target = "cart.lines.discounts.generate.run"
+  input_query = "src/cart_lines_discounts_generate_run.graphql"
+  export = "cart-lines-discounts-generate-run"
+
+  [[extensions.targeting]]
+  target = "cart.delivery-options.discounts.generate.run"
+  input_query = "src/cart_delivery_options_discounts_generate_run.graphql"
+  export = "cart-delivery-options-discounts-generate-run"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+# 🟩 Function settings UI'yi buna bağlarsın (UI handle birebir aynı olmalı)
+[extensions.ui]
+handle = "cabo-discount-ui"
